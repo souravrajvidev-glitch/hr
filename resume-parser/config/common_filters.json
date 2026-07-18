@@ -1,0 +1,8 @@
+{
+  "_comment": "These apply to ALL roles unless overridden in the role config",
+  "location_eligible_states": ["tamil nadu", "karnataka", "telangana"],
+  "coding_activity_required": true,
+  "linkedin_required": true,
+  "college_tier_preference": "Prefer Tier 1 colleges in Tamil Nadu (IIT Madras, NIT Trichy, Anna University CEG, PSG Tech, SSN, TCE, Amrita, VIT). Strong GitHub or coding profile contributions override college tier.",
+  "dev_contribution_overrides_college": true
+}

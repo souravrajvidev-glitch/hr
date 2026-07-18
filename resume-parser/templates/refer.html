@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refer for a Position · Planys</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f5f8;--surface:#fff;--surface2:#f8f9fb;--border:#e5e8ee;--text:#141824;--muted:#6b7488;--accent:#4f46e5;--accent-soft:#eef0fe;--accent-hover:#4338ca;--radius:12px;--shadow:0 1px 3px rgba(16,24,40,.08)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none;font-weight:600;font-size:13px}
+.topnav{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:20px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c73f0);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(79,70,229,.35)}
+.brand .name{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.brand .sub{font-size:11px;color:var(--muted);font-weight:500}
+.navtabs{display:flex;gap:4px;margin-left:12px}
+.navtab{padding:7px 13px;border-radius:8px;border:none;background:none;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.navtab:hover{background:var(--surface2)}
+.navtab.active{background:var(--accent-soft);color:var(--accent)}
+.hrlink{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.hrlink:hover{color:var(--accent)}
+.pagehead{max-width:960px;margin:0 auto;padding:30px 20px 6px}
+.pagehead h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.pagehead p{margin-top:6px;color:var(--muted);font-size:14px}
+.filters{max-width:960px;margin:16px auto 0;padding:0 20px;position:relative;z-index:2}
+.filter-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;box-shadow:var(--shadow)}
+.filter-card input,.filter-card select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit}
+.filter-card input:focus,.filter-card select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+.btn-search{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:0 18px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-search:hover{background:var(--accent-hover)}
+.main{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+.count{font-size:13px;color:var(--muted);margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;cursor:pointer;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,24,40,.1)}
+.card .title{font-size:16px;font-weight:700}
+.card .code{font-size:11.5px;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace}
+.card .row{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid #eef0f4;font-size:13px;color:#3a4255}
+@media(max-width:720px){.filter-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="brand"><div class="logo">P</div><div><div class="name">Planys Technologies</div><div class="sub">Referrals</div></div></div>
+  <div class="navtabs">
+    <a class="navtab" href="/careers">Careers</a>
+    <a class="navtab active" href="/refer">Refer</a>
+    <a class="navtab" href="/refer/track">My referrals</a>
+  </div>
+  <a class="hrlink" href="/">HR Portal →</a>
+</nav>
+<section class="pagehead">
+  <h1>Refer for a Position</h1>
+  <p>Know someone great? Refer them for an open role and track their progress.</p>
+</section>
+<div class="filters">
+  <div class="filter-card">
+    <input id="fSkill" placeholder="Enter skill" onkeydown="if(event.key==='Enter')search()">
+    <select id="fDept"><option value="">All departments</option></select>
+    <select id="fLoc"><option value="">All locations</option></select>
+    <button class="btn-search" onclick="search()">Search</button>
+  </div>
+</div>
+<main class="main">
+  <div class="count" id="count"></div>
+  <div id="jobs"></div>
+  <div id="empty" style="display:none;text-align:center;padding:50px;color:var(--muted)">No open positions for referral right now.</div>
+</main>
+<script>
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function exp(j){return `${j.experience_min} - ${j.experience_max} years`;}
+async function loadFilters(){
+  const d=await (await fetch('/api/careers/filters')).json();
+  document.getElementById('fDept').innerHTML='<option value="">All departments</option>'+(d.departments||[]).map(x=>`<option>${esc(x)}</option>`).join('');
+  document.getElementById('fLoc').innerHTML='<option value="">All locations</option>'+(d.locations||[]).map(x=>`<option>${esc(x)}</option>`).join('');
+}
+async function search(){
+  const p=new URLSearchParams();
+  const skill=document.getElementById('fSkill').value.trim();
+  const dept=document.getElementById('fDept').value; const loc=document.getElementById('fLoc').value;
+  if(skill)p.set('skill',skill); if(dept)p.set('department',dept); if(loc)p.set('location',loc);
+  const jobs=await (await fetch('/api/careers/jobs?'+p)).json();
+  document.getElementById('count').textContent=`Showing ${jobs.length} open position${jobs.length===1?'':'s'}`;
+  const box=document.getElementById('jobs'), empty=document.getElementById('empty');
+  if(!jobs.length){box.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  box.innerHTML=jobs.map(j=>`<div class="card" onclick="location.href='/refer/${j.id}'">
+    <div class="title">${esc(j.title)}</div>${j.position_code?`<div class="code">${esc(j.position_code)}</div>`:''}
+    <div class="row"><span>${esc(j.department||'—')}</span><span>${esc(j.location_city||'—')}</span><span>${exp(j)}</span></div></div>`).join('');
+}
+loadFilters().then(search);
+</script>
+</body>
+</html>

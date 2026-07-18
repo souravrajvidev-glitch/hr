@@ -1,0 +1,33 @@
+{
+  "job_title": "DevOps Engineering Intern",
+  "experience_years": { "min": 0, "max": 1 },
+  "location": "Chennai",
+  "degree": "BE or BTech only. Reject BCA, MCA, BSc.",
+  "must_have": [
+    "Linux and Shell scripting",
+    "Git and version control",
+    "Networking fundamentals",
+    "Docker and containerization"
+  ],
+  "nice_to_have": [
+    "AWS or Azure cloud platforms",
+    "Kubernetes",
+    "CI/CD pipelines",
+    "Self-hosted projects or homelab experiments",
+    "Active GitHub with infrastructure or DevOps projects",
+    "Open source contributions",
+    "Hackathon participation",
+    "Terraform or Jenkins"
+  ],
+  "reject_if": [
+    "Degree is BCA or MCA — only BE or BTech accepted",
+    "Location is outside Tamil Nadu, Karnataka, or Telangana",
+    "No GitHub activity and no DevOps or infrastructure projects",
+    "LinkedIn profile appears missing or fake",
+    "Non-engineering background"
+  ],
+  "override_common_filters": {
+    "degree": "BE or BTech only. Reject BCA, MCA, BSc.",
+    "location_eligible_states": ["tamil nadu", "karnataka", "telangana"]
+  }
+}

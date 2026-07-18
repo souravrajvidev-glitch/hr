@@ -1,0 +1,35 @@
+{
+  "job_title": "Software Engineering Intern - Full Stack",
+  "experience_years": { "min": 0, "max": 1 },
+  "location": "Chennai",
+  "degree": "BE or BTech only. Reject BCA, MCA, BSc.",
+  "must_have": [
+    "JavaScript",
+    "HTML and CSS",
+    "React",
+    "Node.js",
+    "REST APIs",
+    "Git",
+    "Database knowledge (MongoDB or PostgreSQL or MySQL)"
+  ],
+  "nice_to_have": [
+    "Redux",
+    "Express.js",
+    "Data Structures and Algorithms",
+    "Active coding profiles on LeetCode, Codeforces, CodeChef, HackerRank or GFG",
+    "Active GitHub with real projects",
+    "Hackathon participation",
+    "End-to-end personal projects"
+  ],
+  "reject_if": [
+    "Degree is BCA or MCA — only BE or BTech accepted",
+    "Location is outside Tamil Nadu, Karnataka, or Telangana",
+    "No coding platform activity and no GitHub contributions",
+    "LinkedIn profile appears missing or fake",
+    "Non-engineering background"
+  ],
+  "override_common_filters": {
+    "degree": "BE or BTech only. Reject BCA, MCA, BSc.",
+    "location_eligible_states": ["tamil nadu", "karnataka", "telangana"]
+  }
+}
