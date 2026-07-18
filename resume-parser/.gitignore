@@ -1,6 +1,0 @@
-.env
-__pycache__/
-*.pyc
-logs/*.log
-resumes/**/extracted/
-resumes/**/decisions/

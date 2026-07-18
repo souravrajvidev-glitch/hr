@@ -1,0 +1,24 @@
+{
+  "job_title": "Senior Full Stack Engineer",
+  "experience_years": { "min": 4, "max": 10 },
+  "location": "Remote",
+  "degree": "Bachelor's in Computer Science or equivalent practical experience.",
+  "must_have": [
+    "React and Node.js (or equivalent modern full-stack stack)",
+    "Relational or document databases",
+    "Git and code review workflows",
+    "REST or GraphQL API design"
+  ],
+  "nice_to_have": [
+    "TypeScript",
+    "Docker",
+    "Cloud (AWS/GCP/Azure)",
+    "Mentoring"
+  ],
+  "reject_if": [
+    "Less than 4 years relevant experience"
+  ],
+  "override_common_filters": {
+    "location_eligible_states": []
+  }
+}

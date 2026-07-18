@@ -1,0 +1,18 @@
+{
+  "job_title": "Software Engineering Intern",
+  "experience_years": { "min": 0, "max": 1 },
+  "location": "Remote",
+  "degree": "Currently pursuing or recently completed a CS-related degree.",
+  "must_have": [
+    "One of: Python, JavaScript, Java, or C++",
+    "Git basics"
+  ],
+  "nice_to_have": [
+    "Personal projects on GitHub",
+    "Coursework in algorithms"
+  ],
+  "reject_if": [],
+  "override_common_filters": {
+    "location_eligible_states": []
+  }
+}

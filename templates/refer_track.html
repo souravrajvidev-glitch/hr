@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Referrals · {{ org.org_short_name }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f5f8;--surface:#fff;--surface2:#f8f9fb;--border:#e5e8ee;--text:#141824;--muted:#6b7488;--accent:#4f46e5;--accent-soft:#eef0fe;--accent-hover:#4338ca;--radius:12px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:600}
+.topnav{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:20px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c73f0);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(79,70,229,.35)}
+.brand .name{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.brand .sub{font-size:11px;color:var(--muted);font-weight:500}
+.navtabs{display:flex;gap:4px;margin-left:12px}
+.navtab{padding:7px 13px;border-radius:8px;border:none;background:none;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.navtab:hover{background:var(--surface2)}
+.navtab.active{background:var(--accent-soft);color:var(--accent)}
+.hrlink{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.hrlink:hover{color:var(--accent)}
+.pagehead{max-width:800px;margin:0 auto;padding:28px 20px 4px}
+.pagehead h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.wrap{max-width:800px;margin:0 auto;padding:20px 20px 60px}
+.searchbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;gap:10px;margin-bottom:24px}
+.searchbox input{flex:1;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+.searchbox button{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:0 20px;font-weight:700;cursor:pointer;font-family:inherit}
+.searchbox button:hover{background:var(--accent-hover)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card .name{font-size:15px;font-weight:700}
+.card .job{font-size:12.5px;color:var(--muted);margin-top:3px}
+.stage{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;background:#eef0f4;color:#3a4255;white-space:nowrap}
+.stage.hired{background:#e7f6ec;color:#16a34a}.stage.rejected{background:#fdeaea;color:#dc2626}
+.meta{font-size:12px;color:var(--muted);margin-top:10px}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+.err{color:#dc2626;font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="brand"><div class="logo">{{ org.logo_letter }}</div><div><div class="name">{{ org.org_name }}</div><div class="sub">Referrals</div></div></div>
+  <div class="navtabs">
+    <a class="navtab" href="/careers">Careers</a>
+    <a class="navtab" href="/refer">Refer</a>
+    <a class="navtab active" href="/refer/track">My referrals</a>
+  </div>
+  <a class="hrlink" href="/">HR Portal →</a>
+</nav>
+<section class="pagehead"><h1>My Referrals</h1></section>
+<div class="wrap">
+  <div class="searchbox">
+    <input id="email" type="email" placeholder="Enter your work email to view referrals">
+    <button onclick="load()">View</button>
+  </div>
+  <div class="err" id="err"></div>
+  <div id="list"></div>
+</div>
+<script>
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stageClass(s){if(s==='Hired')return'hired';if(s==='Rejected')return'rejected';return'';}
+async function load(){
+  const email=document.getElementById('email').value.trim();
+  const err=document.getElementById('err'), list=document.getElementById('list');
+  err.style.display='none'; list.innerHTML='';
+  if(!email){err.textContent='Enter your work email.';err.style.display='block';return;}
+  const res=await fetch('/api/refer/my?email='+encodeURIComponent(email));
+  const d=await res.json();
+  if(!res.ok){err.textContent=d.error||'Could not load referrals.';err.style.display='block';return;}
+  if(!d.length){list.innerHTML='<div class="empty">You have not referred any candidates yet.<br><br><a href="/refer">Refer someone →</a></div>';return;}
+  list.innerHTML=d.map(r=>`<div class="card">
+    <div class="top"><div><div class="name">${esc(r.candidate_name)}</div><div class="job">${esc(r.job_title)}</div></div>
+    <span class="stage ${stageClass(r.stage)}">${esc(r.stage)}</span></div>
+    <div class="meta">Referred ${esc(r.created_at.replace('T',' '))}${r.tier?' · '+esc(r.tier):''}${r.score!=null?' · Score '+r.score+'/10':''}</div>
+  </div>`).join('');
+}
+const saved=localStorage.getItem('referrer_email'); if(saved){document.getElementById('email').value=saved;load();}
+document.getElementById('email').addEventListener('change',e=>localStorage.setItem('referrer_email',e.target.value.trim()));
+</script>
+</body>
+</html>

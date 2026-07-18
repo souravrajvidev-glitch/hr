@@ -1,0 +1,29 @@
+# Secrets & local org branding
+.env
+config/org.json
+**/*service-account*.json
+**/*credentials*.json
+**/resume-parser-*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime / local data (candidate PII — never commit)
+portal.db
+portal.db-*
+logs/
+resumes/
+config/secrets.json
+config/org.json
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+.cursor/
+.claude/

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ job.title }} · {{ org.org_name }} Careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f5f8;--surface:#fff;--surface2:#f8f9fb;--border:#e5e8ee;--text:#141824;--text2:#3a4255;--muted:#6b7488;--faint:#9aa2b4;
+  --accent:#4f46e5;--accent-soft:#eef0fe;--accent-hover:#4338ca;
+  --shadow:0 1px 3px rgba(16,24,40,.08);--radius:12px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+.topnav{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:20px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c73f0);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(79,70,229,.35)}
+.brand .name{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.brand .sub{font-size:11px;color:var(--muted);font-weight:500}
+.navtabs{display:flex;gap:4px;margin-left:12px}
+.navtab{padding:7px 13px;border-radius:8px;border:none;background:none;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.navtab:hover{background:var(--surface2)}
+.navtab.active{background:var(--accent-soft);color:var(--accent)}
+.hrlink{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.hrlink:hover{color:var(--accent)}
+.pagehead{max-width:800px;margin:0 auto;padding:28px 20px 4px;position:relative}
+.pagehead h1{font-size:26px;font-weight:800;letter-spacing:-.4px;max-width:600px}
+.pagehead .code{margin-top:6px;font-size:12.5px;color:var(--muted);font-family:ui-monospace,monospace}
+.share{position:absolute;top:28px;right:20px;display:flex;gap:8px}
+.share a{width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;font-weight:700}
+.share a:hover{border-color:var(--accent);color:var(--accent)}
+.wrap{max-width:800px;margin:0 auto;padding:28px 20px 80px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.meta .tag{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12.5px}
+.meta .tag b{display:block;font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.4px;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 20px}
+.chip{font-size:12px;font-weight:500;padding:5px 11px;border-radius:7px;background:#eef0f4;color:var(--text2)}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.section h2{font-size:15px;font-weight:700;margin-bottom:12px}
+.section p,.section li{font-size:14px;line-height:1.65;color:var(--text2)}
+.section ul{margin:8px 0 0 18px}
+.apply{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:8px}
+.apply h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.apply .sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.fld input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit;outline:none}
+.fld input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{border:2px dashed var(--accent);border-radius:var(--radius);padding:28px;text-align:center;background:var(--accent-soft);cursor:pointer;transition:background .15s}
+.drop:hover{background:#e4e7fd}
+.drop .hint{font-size:13px;color:var(--text2);margin-top:6px}
+.drop .fname{font-size:12px;color:var(--accent);font-weight:600;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:16px}
+.btn:hover{background:#4338ca}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.msg{margin-top:14px;padding:12px 14px;border-radius:9px;font-size:13px;font-weight:600;display:none}
+.msg.ok{display:block;background:#e7f6ec;color:#16a34a;border:1px solid #c6ead1}
+.msg.err{display:block;background:#fdeaea;color:#dc2626;border:1px solid #f3cccc}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.share{position:static;margin-top:16px}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><div class="logo">{{ org.logo_letter }}</div><div><div class="name">{{ org.org_name }}</div><div class="sub">Careers</div></div></div>
+  <div class="navtabs">
+    <a class="navtab active" href="/careers">Careers</a>
+    <a class="navtab" href="/refer">Refer</a>
+    <a class="navtab" href="/refer/track">My referrals</a>
+  </div>
+  <a class="hrlink" href="/">HR Portal →</a>
+</nav>
+
+<section class="pagehead">
+  <div class="share">
+    <a href="mailto:?subject={{ job.title | urlencode }} at {{ org.org_short_name }}&body=Check out this role: {{ request.url | urlencode }}" title="Email">✉</a>
+    <a href="https://wa.me/?text={{ ('Apply: ' ~ job.title ~ ' — ' ~ request.url) | urlencode }}" target="_blank" title="WhatsApp">W</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.url | urlencode }}" target="_blank" title="LinkedIn">in</a>
+  </div>
+  <h1>{{ job.title }}</h1>
+  {% if job.position_code %}<div class="code">{{ job.position_code }}</div>{% endif %}
+</section>
+
+<div class="wrap">
+  <div class="meta">
+    <div class="tag"><b>Experience</b>{{ job.experience_min }} – {{ job.experience_max }} years</div>
+    {% if job.department %}<div class="tag"><b>Department</b>{{ job.department }}</div>{% endif %}
+    {% if job.location_city %}<div class="tag"><b>Location</b>{{ job.location_city }}</div>{% endif %}
+    {% if job.grade %}<div class="tag"><b>Grade</b>{{ job.grade }}</div>{% endif %}
+    {% if job.hire_by_date %}<div class="tag"><b>Hire by</b>{{ job.hire_by_date }}</div>{% endif %}
+    <div class="tag"><b>Vacancies</b>{{ job.target_hires }}</div>
+  </div>
+
+  {% if job.must_have %}
+  <div class="section">
+    <h2>Skills</h2>
+    <div class="chips">{% for s in job.must_have %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+  </div>
+  {% endif %}
+
+  {% if job.requirements %}
+  <div class="section">
+    <h2>Requirements</h2>
+    <p style="white-space:pre-wrap">{{ job.requirements }}</p>
+  </div>
+  {% endif %}
+
+  {% if job.job_description %}
+  <div class="section">
+    <h2>Job Description</h2>
+    <p style="white-space:pre-wrap">{{ job.job_description }}</p>
+  </div>
+  {% endif %}
+
+  {% if job.degree_rule %}
+  <div class="section">
+    <h2>Qualifications</h2>
+    <p>{{ job.degree_rule }}</p>
+  </div>
+  {% endif %}
+
+  {% if job.nice_to_have %}
+  <div class="section">
+    <h2>Preferred skills</h2>
+    <div class="chips">{% for s in job.nice_to_have %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+  </div>
+  {% endif %}
+
+  <div class="apply" id="apply">
+    <h2>Upload Profile</h2>
+    <p class="sub">Submit your resume (PDF). Our HR team will review your application.</p>
+    <form id="applyForm" onsubmit="return submitApply(event)">
+      <div class="row2">
+        <div class="fld"><label>Full name</label><input name="name" id="name" placeholder="Your name"></div>
+        <div class="fld"><label>Email</label><input name="email" id="email" type="email" placeholder="you@email.com"></div>
+      </div>
+      <div class="drop" id="drop" onclick="document.getElementById('resume').click()">
+        <div style="font-size:28px">📄</div>
+        <div class="hint"><b>Click to browse</b> or drag and drop your resume</div>
+        <div class="hint" style="font-size:12px;color:var(--muted)">PDF only · max 5 MB</div>
+        <div class="fname" id="fname"></div>
+        <input type="file" id="resume" name="resume" accept="application/pdf" style="display:none" onchange="pickFile(this)">
+      </div>
+      <button class="btn" type="submit" id="btnApply">Submit application</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+const jobId={{ job.id }};
+let file=null;
+function pickFile(inp){file=inp.files[0]||null;document.getElementById('fname').textContent=file?file.name:'';}
+const drop=document.getElementById('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.style.background='#e4e7fd';});
+drop.addEventListener('dragleave',()=>drop.style.background='');
+drop.addEventListener('drop',e=>{e.preventDefault();drop.style.background='';const f=e.dataTransfer.files[0];
+  if(f&&f.name.toLowerCase().endsWith('.pdf')){file=f;document.getElementById('resume').files=e.dataTransfer.files;document.getElementById('fname').textContent=f.name;}});
+async function submitApply(e){
+  e.preventDefault();
+  const msg=document.getElementById('msg'), btn=document.getElementById('btnApply');
+  msg.className='msg';msg.textContent='';
+  if(!file){msg.className='msg err';msg.textContent='Please upload a PDF resume.';return false;}
+  if(file.size>5*1024*1024){msg.className='msg err';msg.textContent='File must be under 5 MB.';return false;}
+  const fd=new FormData();
+  fd.append('resume',file);
+  fd.append('name',document.getElementById('name').value.trim());
+  fd.append('email',document.getElementById('email').value.trim());
+  btn.disabled=true;btn.textContent='Submitting…';
+  try{
+    const res=await fetch(`/api/careers/jobs/${jobId}/apply`,{method:'POST',body:fd});
+    const d=await res.json();
+    if(!res.ok){msg.className='msg err';msg.textContent=d.error||'Submission failed.';}
+    else{msg.className='msg ok';msg.textContent=d.message;document.getElementById('applyForm').reset();file=null;document.getElementById('fname').textContent='';}
+  }catch(err){msg.className='msg err';msg.textContent='Network error. Please try again.';}
+  btn.disabled=false;btn.textContent='Submit application';
+  return false;
+}
+</script>
+</body>
+</html>

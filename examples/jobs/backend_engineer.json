@@ -1,0 +1,21 @@
+{
+  "job_title": "Backend Engineer",
+  "experience_years": { "min": 2, "max": 6 },
+  "location": "Remote",
+  "degree": "Bachelor's in a technical field or equivalent experience.",
+  "must_have": [
+    "Python or Go",
+    "SQL",
+    "API design",
+    "Automated testing"
+  ],
+  "nice_to_have": [
+    "Kafka or message queues",
+    "Kubernetes",
+    "Observability (metrics/tracing)"
+  ],
+  "reject_if": [],
+  "override_common_filters": {
+    "location_eligible_states": []
+  }
+}

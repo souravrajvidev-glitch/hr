@@ -1,0 +1,8 @@
+{
+  "_comment": "Example with location hard-filter enabled. Copy values into common_filters.json as needed.",
+  "location_eligible_states": ["california", "new york", "texas"],
+  "coding_activity_required": true,
+  "linkedin_required": true,
+  "college_tier_preference": "Prefer strong CS programs; active GitHub/coding profiles can outweigh college tier.",
+  "dev_contribution_overrides_college": true
+}

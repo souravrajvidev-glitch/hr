@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to org.json and customize. org.json is gitignored.",
+  "product_name": "OpenHire",
+  "org_name": "Acme Robotics",
+  "org_short_name": "Acme",
+  "logo_letter": "A",
+  "tagline": "Applicant Tracking & AI Resume Screening",
+  "careers_blurb": "Explore open roles and apply with your résumé.",
+  "support_email": "careers@example.com",
+  "default_location_city": "Remote"
+}

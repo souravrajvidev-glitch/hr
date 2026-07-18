@@ -1,0 +1,8 @@
+{
+  "_comment": "Defaults for ALL roles unless overridden per job. Empty location_eligible_states = no location hard-filter (any location OK).",
+  "location_eligible_states": [],
+  "coding_activity_required": false,
+  "linkedin_required": false,
+  "college_tier_preference": "",
+  "dev_contribution_overrides_college": true
+}

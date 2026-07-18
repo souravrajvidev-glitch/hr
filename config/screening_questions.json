@@ -1,0 +1,10 @@
+{
+  "_comment": "Default phone-screen questions. HR can edit answers per candidate in the portal.",
+  "questions": [
+    "What is your current notice period / earliest start date?",
+    "What is your current / expected compensation (currency + amount)?",
+    "Are you open to relocation or remote? Any location constraints?",
+    "Why are you looking to leave your current role (or why this role)?",
+    "Any competing offers or timeline pressure we should know about?"
+  ]
+}
